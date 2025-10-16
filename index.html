@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveGuard Insurance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hidden {
+            display: none;
+        }
+        /* --- Animation Keyframes --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .animate-fadeInUp {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .animate-slideInRight {
+            animation: slideInRight 0.5s ease-out forwards;
+        }
+        .form-group {
+            animation: slideInRight 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        /* Custom slider styles */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #4a5568; /* gray-700 */
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #ec4899; /* pink-500 */
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+        input[type=range]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #ec4899; /* pink-500 */
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+        /* Custom file input */
+        .file-input-label {
+            cursor: pointer;
+            border: 2px dashed #4a5568;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: block;
+            text-align: center;
+            transition: all 0.2s ease-in-out;
+        }
+        .file-input-label:hover {
+            border-color: #ec4899;
+            background-color: #374151; /* gray-700 */
+        }
+        .file-input-label span {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- App Container -->
+    <div id="app" class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-gray-900/80 backdrop-blur-sm shadow-lg shadow-pink-500/10 sticky top-0 z-50">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-pink-500"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <h1 class="text-xl font-bold text-white ml-2">LoveGuard</h1>
+                </div>
+                <div id="nav-links" class="flex items-center space-x-4">
+                    <!-- Dynamic Nav Links -->
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-grow flex flex-col">
+            <!-- Loading Spinner -->
+            <div id="loading-spinner" class="hidden min-h-screen flex items-center justify-center">
+                <div class="animate-spin rounded-full h-20 w-20 border-t-4 border-b-4 border-pink-500"></div>
+            </div>
+
+            <!-- About Page -->
+            <div id="about-page" class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center animate-fadeInUp">
+                        <h2 class="text-base text-pink-500 font-semibold tracking-wide uppercase">How It Works</h2>
+                        <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                            Insure Your Love, Secure Your Future
+                        </p>
+                        <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400">
+                            LoveGuard offers a unique way for couples to invest in their relationship milestones through monthly contributions.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 grid gap-8 md:grid-cols-2">
+                        <!-- Love Marriage Card -->
+                        <div class="bg-gray-800 rounded-2xl shadow-lg p-8 border border-pink-500/30 animate-fadeInUp" style="animation-delay: 100ms;">
+                            <div class="flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-10 w-10 text-white bg-pink-500 p-2 rounded-full"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <h3 class="text-2xl font-bold text-white ml-4">Love Relationship</h3>
+                            </div>
+                            <p class="mt-4 text-gray-400">This plan requires a 5-year commitment from the policy start date before milestones become eligible for payouts.</p>
+                            <ul class="mt-6 space-y-4 text-gray-300">
+                                <li class="flex items-start"><span class="text-pink-400 mt-1 mr-3">&#10003;</span><div><span class="font-bold text-white">3X Payout:</span> After completing 1 year of happy marriage.</div></li>
+                                <li class="flex items-start"><span class="text-pink-400 mt-1 mr-3">&#10003;</span><div><span class="font-bold text-white">4X Payout:</span> After the birth of your first child.</div></li>
+                            </ul>
+                        </div>
+                        <!-- Arrange Marriage Card -->
+                        <div class="bg-gray-800 rounded-2xl shadow-lg p-8 border border-blue-500/30 animate-fadeInUp" style="animation-delay: 200ms;">
+                            <div class="flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-10 w-10 text-white bg-blue-500 p-2 rounded-full"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                <h3 class="text-2xl font-bold text-white ml-4">Arrange Marriage</h3>
+                            </div>
+                            <p class="mt-4 text-gray-400">For couples with a relationship duration of less than 5 years before marriage.</p>
+                            <ul class="mt-6 space-y-4 text-gray-300">
+                                <li class="flex items-start"><span class="text-blue-400 mt-1 mr-3">&#10003;</span><div><span class="font-bold text-white">3X Payout:</span> After completing 10 years of happy marriage.</div></li>
+                                <li class="flex items-start"><span class="text-blue-400 mt-1 mr-3">&#10003;</span><div><span class="font-bold text-white">4X Payout:</span> When your first child turns 5 years old.</div></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 bg-red-900/50 border-l-4 border-red-500 text-red-300 p-6 rounded-lg animate-fadeInUp" style="animation-delay: 300ms;">
+                        <h4 class="font-bold text-lg text-white">Important Condition</h4>
+                        <p class="mt-2">Payouts are calculated based on the total amount contributed. If the relationship ends before milestones are reached, all monthly contributions are forfeited.</p>
+                    </div>
+                    <div class="text-center mt-12 animate-fadeInUp" style="animation-delay: 400ms;">
+                        <button id="about-get-started-btn" class="bg-pink-600 text-white font-bold py-3 px-8 rounded-full hover:bg-pink-700 transition duration-300 text-lg shadow-lg shadow-pink-500/30 transform hover:scale-105">Start Your Policy Today</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Page -->
+            <div id="login-page" class="hidden flex-grow flex items-center justify-center p-4">
+                 <div id="auth-container" class="w-full max-w-md bg-gray-800 rounded-2xl shadow-xl p-8 border border-pink-500/30 animate-fadeInUp">
+                    <!-- Auth content will be injected here -->
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="hidden flex-grow p-4 sm:p-6 lg:p-8">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-2xl font-bold text-white mb-4 animate-fadeInUp">Your LoveGuard Dashboard</h2>
+                    <div id="dashboard-content" class="animate-fadeInUp" style="animation-delay: 100ms;">
+                        <!-- Dynamic Dashboard Content (Policy Form or Details) -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Registration Page -->
+            <div id="registration-page" class="hidden flex-grow p-4 sm:p-6 lg:p-8">
+                <div id="registration-content" class="max-w-4xl mx-auto">
+                    <!-- Dynamic Registration Form -->
+                </div>
+            </div>
+
+            <!-- Payment Page -->
+            <div id="payment-page" class="hidden flex-grow p-4 sm:p-6 lg:p-8">
+                <div id="payment-content-container" class="max-w-2xl mx-auto">
+                    <!-- Dynamic Payment Form -->
+                </div>
+            </div>
+
+            <!-- Receipt Page -->
+            <div id="receipt-page" class="hidden flex-grow p-4 sm:p-6 lg:p-8">
+                <div id="receipt-content" class="max-w-2xl mx-auto">
+                     <!-- Dynamic Receipt Content -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+    
+    <!-- Custom Modal for Confirmation -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 overflow-y-auto h-full w-full z-50 flex items-center justify-center">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-xl max-w-md w-full mx-4 border border-pink-500/30">
+            <h3 class="text-xl font-bold text-white mb-4">Are you sure?</h3>
+            <p id="modal-message" class="text-gray-300 mb-6">This action is irreversible and the investment will be forfeited.</p>
+            <div class="flex justify-end space-x-4">
+                <button id="modal-cancel-btn" class="bg-gray-600 text-white font-bold py-2 px-6 rounded-full hover:bg-gray-700">Cancel</button>
+                <button id="modal-confirm-btn" class="bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal for Terms & Conditions -->
+    <div id="terms-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 overflow-y-auto h-full w-full z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-xl max-w-lg w-full mx-4 border border-blue-500/30 relative">
+            <button id="modal-close-terms-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl font-bold leading-none">&times;</button>
+            <h3 class="text-2xl font-bold text-white mb-6">Terms & Conditions</h3>
+            <div class="text-gray-300 space-y-2 text-sm max-h-[60vh] overflow-y-auto pr-4">
+                 <ul class="list-decimal list-inside space-y-4">
+                    <li>If one of the users passes away, the policy will be voided, and no payout will be issued. The contributed amount will be forfeited.</li>
+                    <li>If the couple separates or divorces before a valid claim is made, the policy is terminated, and no payout will be issued.</li>
+                    <li>An individual cannot hold more than one active LoveGuard policy at any given time, either as a primary policyholder or a partner.</li>
+                    <li>The agreed-upon monthly contribution must be paid in full each month to keep the policy active.</li>
+                    <li>Payouts are only processed after the successful completion of one full year of marriage (for the 3X payout) or other specified milestone durations.</li>
+                    <li>To be eligible for any payout, the couple must be legally married. The policy does not cover unmarried relationships for payout purposes.</li>
+                    <li>Monthly payments are due on the 1st of each month and must be paid before the 15th of the same month to avoid policy lapse.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 overflow-y-auto h-full w-full z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-xl max-w-md w-full mx-4 border border-pink-500/30 relative">
+            <button id="modal-close-profile-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl font-bold leading-none">&times;</button>
+            <h3 class="text-2xl font-bold text-white mb-6">Your Profile</h3>
+            <div id="profile-details" class="text-gray-300 space-y-4">
+                <!-- Profile details will be injected here -->
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- App State ---
+            let currentPage = 'about';
+            let currentUser = null; // Mock user object
+            let userPolicy = null; // Mock policy object
+            let isLoginMode = true;
+
+            // --- DOM Elements ---
+            const mainContent = document.getElementById('main-content');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            const pageElements = { 
+                about: document.getElementById('about-page'), 
+                login: document.getElementById('login-page'), 
+                dashboard: document.getElementById('dashboard-page'),
+                registration: document.getElementById('registration-page'),
+                payment: document.getElementById('payment-page'),
+                receipt: document.getElementById('receipt-page'),
+            };
+            const navLinks = document.getElementById('nav-links');
+            const authContainer = document.getElementById('auth-container');
+
+            
+            // --- Page Navigation ---
+            const navigate = (page) => {
+                currentPage = page;
+                Object.values(pageElements).forEach(el => el.classList.add('hidden'));
+                if (pageElements[page]) {
+                    pageElements[page].classList.remove('hidden');
+                    if(page === 'login') {
+                        renderAuthForm();
+                    }
+                }
+            };
+
+            // --- Render Functions ---
+            const renderNav = () => {
+                if (currentUser) {
+                    navLinks.innerHTML = `
+                        <button data-page="about" class="nav-btn text-gray-300 hover:text-pink-500 ${currentPage === 'about' ? 'text-pink-500' : ''}">How It Works</button>
+                        <button data-page="dashboard" class="nav-btn text-gray-300 hover:text-pink-500 ${currentPage === 'dashboard' ? 'text-pink-500' : ''}">Dashboard</button>
+                        <div class="flex items-center space-x-4">
+                            <button id="profile-btn" class="flex items-center space-x-2 bg-gray-700 text-white px-4 py-2 rounded-full hover:bg-gray-600 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                <span>${currentUser.username || 'Profile'}</span>
+                            </button>
+                            <button id="logout-btn" class="bg-pink-600 text-white px-4 py-2 rounded-full hover:bg-pink-700 transition duration-300">Logout</button>
+                        </div>
+                    `;
+                } else {
+                    navLinks.innerHTML = `
+                        <button data-page="about" class="nav-btn text-gray-300 hover:text-pink-500 ${currentPage === 'about' ? 'text-pink-500' : ''}">How It Works</button>
+                        <button id="get-started-btn" class="bg-pink-600 text-white px-4 py-2 rounded-full hover:bg-pink-700 transition duration-300">Get Started</button>
+                    `;
+                }
+            };
+
+            const renderDashboard = () => {
+                const dashboardContent = document.getElementById('dashboard-content');
+                if (currentUser && !currentUser.username) {
+                    renderUsernamePrompt(dashboardContent);
+                } else if (userPolicy && userPolicy.status !== 'pending_registration') {
+                    renderPolicyDetails(dashboardContent, userPolicy);
+                } else {
+                    renderPolicyForm(dashboardContent);
+                }
+            };
+
+            const renderUsernamePrompt = (container) => {
+                 container.innerHTML = `
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-pink-500/30 text-center animate-fadeInUp">
+                        <h3 class="text-xl font-bold text-white mb-2">One Last Step!</h3>
+                        <p class="text-gray-400 mb-6">Please create a username for your profile.</p>
+                        <form id="username-form" class="flex flex-col sm:flex-row gap-4 items-center justify-center">
+                            <input id="username-input" type="text" class="w-full sm:w-auto flex-grow px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="e.g., lovebirds99" required>
+                            <button type="submit" class="w-full sm:w-auto bg-pink-600 text-white font-bold py-2 px-6 rounded-full hover:bg-pink-700 transition duration-300">Save Username</button>
+                        </form>
+                    </div>
+                `;
+            };
+
+            const renderAuthForm = () => {
+                if (isLoginMode) {
+                    authContainer.innerHTML = `
+                        <h2 class="text-3xl font-bold text-center text-white mb-2 animate-fadeInUp">Welcome Back!</h2>
+                        <p class="text-center text-gray-400 mb-6 animate-fadeInUp" style="animation-delay: 50ms;">Sign in to manage your policy.</p>
+                        <form id="signin-form" class="space-y-4">
+                            <div class="form-group" style="animation-delay: 100ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signin-email">Email Address</label>
+                                <input id="signin-email" type="email" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group" style="animation-delay: 150ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signin-password">Password</label>
+                                <input id="signin-password" type="password" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="••••••••" required>
+                            </div>
+                            <div class="form-group" style="animation-delay: 200ms;">
+                                <p class="text-center text-gray-400 text-sm">--- OR ---</p>
+                            </div>
+                            <div class="form-group" style="animation-delay: 250ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signin-phone">Phone Number</label>
+                                <div class="flex gap-2">
+                                    <input id="signin-phone" type="tel" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Your phone number">
+                                    <button type="button" class="send-otp-btn bg-blue-600 text-white font-semibold px-4 rounded-lg hover:bg-blue-700 text-sm">Send OTP</button>
+                                </div>
+                            </div>
+                            <div id="signin-otp-group" class="hidden form-group" style="animation-delay: 300ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signin-otp">Enter OTP</label>
+                                <input id="signin-otp" type="text" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="6-digit code">
+                            </div>
+                            <p id="auth-error" class="text-red-400 text-xs italic hidden"></p>
+                            <button type="submit" class="w-full bg-pink-600 text-white font-bold py-2 px-4 rounded-full hover:bg-pink-700 transition duration-300 shadow-lg shadow-pink-500/30 form-group" style="animation-delay: 350ms;">Sign In</button>
+                        </form>
+                        <p class="text-center text-sm text-gray-400 mt-6 animate-fadeInUp" style="animation-delay: 400ms;">
+                            Don't have an account?
+                            <button id="auth-toggle-btn" class="text-pink-500 hover:underline ml-1 font-semibold">Sign Up</button>
+                        </p>
+                    `;
+                } else {
+                     authContainer.innerHTML = `
+                        <h2 class="text-3xl font-bold text-center text-white mb-2 animate-fadeInUp">Create Your Account</h2>
+                        <p class="text-center text-gray-400 mb-6 animate-fadeInUp" style="animation-delay: 50ms;">Secure your future together.</p>
+                        <form id="signup-form" class="space-y-4">
+                             <div class="form-group" style="animation-delay: 100ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signup-name">Full Name</label>
+                                <input id="signup-name" type="text" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg" required>
+                            </div>
+                            <div class="form-group" style="animation-delay: 150ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signup-phone">Phone Number</label>
+                                <div class="flex gap-2">
+                                    <input id="signup-phone" type="tel" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg" required>
+                                    <button type="button" class="send-otp-btn bg-blue-600 text-white font-semibold px-4 rounded-lg hover:bg-blue-700 text-sm">Send OTP</button>
+                                </div>
+                            </div>
+                             <div id="signup-phone-otp-group" class="hidden form-group" style="animation-delay: 200ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signup-phone-otp">Enter Phone OTP</label>
+                                <input id="signup-phone-otp" type="text" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg" placeholder="6-digit code">
+                            </div>
+                             <div class="form-group" style="animation-delay: 250ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signup-email">Email Address</label>
+                                <div class="flex gap-2">
+                                    <input id="signup-email" type="email" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg" required>
+                                     <button type="button" class="send-otp-btn bg-blue-600 text-white font-semibold px-4 rounded-lg hover:bg-blue-700 text-sm">Send OTP</button>
+                                </div>
+                            </div>
+                             <div id="signup-email-otp-group" class="hidden form-group" style="animation-delay: 300ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signup-email-otp">Enter Email OTP</label>
+                                <input id="signup-email-otp" type="text" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg" placeholder="6-digit code">
+                            </div>
+                            <div class="form-group" style="animation-delay: 350ms;">
+                                <label class="block text-gray-300 text-sm font-bold mb-2" for="signup-password">Password</label>
+                                <input id="signup-password" type="password" class="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg" required>
+                            </div>
+                            <p id="auth-error" class="text-red-400 text-xs italic hidden"></p>
+                            <button type="submit" class="w-full bg-pink-600 text-white font-bold py-2 px-4 rounded-full hover:bg-pink-700 transition duration-300 shadow-lg shadow-pink-500/30 form-group" style="animation-delay: 400ms;">Sign Up</button>
+                        </form>
+                         <p class="text-center text-sm text-gray-400 mt-6 animate-fadeInUp" style="animation-delay: 450ms;">
+                            Already have an account?
+                            <button id="auth-toggle-btn" class="text-pink-500 hover:underline ml-1 font-semibold">Sign In</button>
+                        </p>
+                    `;
+                }
+            };
+            
+            const renderProfileModal = () => {
+                const profileDetails = document.getElementById('profile-details');
+                if (currentUser) {
+                    profileDetails.innerHTML = `
+                        <div>
+                            <p class="text-sm text-gray-400">Username</p>
+                            <p class="font-semibold text-white">${currentUser.username || 'Not set'}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">Full Name</p>
+                            <p class="font-semibold text-white">${currentUser.name}</p>
+                        </div>
+                         <div>
+                            <p class="text-sm text-gray-400">Email Address</p>
+                            <p class="font-semibold text-white">${currentUser.email}</p>
+                        </div>
+                         <div>
+                            <p class="text-sm text-gray-400">Phone Number</p>
+                            <p class="font-semibold text-white">${currentUser.phone}</p>
+                        </div>
+                    `;
+                }
+            };
+
+            const renderPolicyForm = (container) => {
+                container.innerHTML = `
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-pink-500/30">
+                        <h3 class="text-xl font-bold text-white mb-2">Create Your Policy</h3>
+                        <p class="text-gray-400 mb-6">Fill in the details below to start your investment in love.</p>
+                        <form id="policy-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300">Your Name</label>
+                                    <input id="partner1" type="text" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500 focus:border-pink-500" value="${currentUser.name}"/>
+                                    <p class="text-red-400 text-xs italic mt-1 hidden" id="partner1Error">Special characters are not allowed.</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300">Partner's Name</label>
+                                    <input id="partner2" type="text" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500 focus:border-pink-500"/>
+                                    <p class="text-red-400 text-xs italic mt-1 hidden" id="partner2Error">Special characters are not allowed.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300">Monthly Contribution: <span id="monthly-amount-display" class="font-bold text-pink-400">$50</span></label>
+                                    <input id="monthlyContribution" type="range" min="10" max="500" value="50" class="mt-2"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300">Select Your Plan</label>
+                                <select id="relationship-duration" class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500 focus:border-pink-500">
+                                    <option value="love">Love Relationship Plan</option>
+                                    <option value="arranged">Arrange Marriage Plan</option>
+                                </select>
+                            </div>
+                            <p id="policy-error" class="text-red-400 text-sm hidden"></p>
+                            <button id="policy-submit-btn" type="submit" class="w-full bg-pink-600 text-white font-bold py-3 px-4 rounded-full hover:bg-pink-700 transition duration-300 disabled:bg-pink-400 shadow-lg shadow-pink-500/30" disabled>Proceed to Application</button>
+                        </form>
+                    </div>
+                `;
+                const slider = document.getElementById('monthlyContribution');
+                const display = document.getElementById('monthly-amount-display');
+                slider.addEventListener('input', (e) => {
+                    display.textContent = `$${e.target.value}`;
+                });
+                
+                // Name validation for initial form
+                const p1Input = document.getElementById('partner1');
+                const p2Input = document.getElementById('partner2');
+                const p1Error = document.getElementById('partner1Error');
+                const p2Error = document.getElementById('partner2Error');
+                const submitBtn = document.getElementById('policy-submit-btn');
+
+                const validateInitialNames = () => {
+                    const regex = /^[a-zA-Z\s]*$/;
+                    const p1Valid = regex.test(p1Input.value);
+                    const p2Valid = regex.test(p2Input.value);
+
+                    p1Error.classList.toggle('hidden', p1Valid);
+                    p2Error.classList.toggle('hidden', p2Valid);
+
+                    if (p1Input.value.trim() === '' || p2Input.value.trim() === '' || !p1Valid || !p2Valid) {
+                        submitBtn.disabled = true;
+                    } else {
+                        submitBtn.disabled = false;
+                    }
+                };
+
+                p1Input.addEventListener('input', validateInitialNames);
+                p2Input.addEventListener('input', validateInitialNames);
+                validateInitialNames(); // Initial check
+
+                document.getElementById('policy-form').addEventListener('submit', handlePolicySubmit);
+            };
+            
+            const calculateMonthsActive = (startDate) => {
+                const start = new Date(startDate);
+                const now = new Date();
+                let months;
+                months = (now.getFullYear() - start.getFullYear()) * 12;
+                months -= start.getMonth();
+                months += now.getMonth();
+                return months <= 0 ? 0 : months;
+            };
+
+            const renderPolicyDetails = (container, policy) => {
+                const { partner1Name, partner2Name, monthlyContribution, relationshipType, status, marriageDate, childBirthDate, policyStartDate } = policy;
+
+                const monthsActive = calculateMonthsActive(policyStartDate);
+                const totalContributed = monthsActive * monthlyContribution;
+
+                const calculatePayouts = () => {
+                    const childBDate = childBirthDate ? new Date(childBirthDate) : null;
+                    
+                    if(relationshipType === 'love') {
+                        const vestingStartDate = new Date(policyStartDate);
+                        const vestingEndDate = new Date(new Date(policyStartDate).setFullYear(vestingStartDate.getFullYear() + 5));
+                        
+                        let marriagePayout = { date: `Vesting period ends ${vestingEndDate.toDateString()}`, eligible: false };
+                        if (marriageDate) {
+                            if (new Date(marriageDate) < vestingEndDate) {
+                                marriagePayout = { date: 'Ineligible: Marriage occurred before vesting period ended.', eligible: false };
+                            } else {
+                                const marriagePayoutDate = new Date(new Date(marriageDate).setFullYear(new Date(marriageDate).getFullYear() + 1));
+                                marriagePayout = { date: marriagePayoutDate.toDateString(), eligible: new Date() > marriagePayoutDate };
+                            }
+                        }
+
+                        let childPayout = { date: 'Awaiting marriage & child milestones.', eligible: false };
+                        if (childBDate && marriageDate) {
+                            if (new Date(childBirthDate) < vestingEndDate) {
+                                childPayout = { date: 'Ineligible: Child born before vesting period ended.', eligible: false };
+                            } else {
+                                childPayout = { date: "Immediately after birth", eligible: true };
+                            }
+                        } else if (marriageDate) {
+                            childPayout = { date: 'Awaiting child birth milestone.', eligible: false };
+                        }
+                        
+                        return {
+                            marriagePayout, childPayout,
+                            vesting: { endDate: vestingEndDate, isActive: true }
+                        };
+                    } else { // arranged
+                        let marriagePayout = { date: 'Awaiting marriage milestone.', eligible: false };
+                        if(marriageDate) {
+                            const marriagePayoutDate = new Date(new Date(marriageDate).setFullYear(new Date(marriageDate).getFullYear() + 10));
+                            marriagePayout = { date: marriagePayoutDate.toDateString(), eligible: new Date() > marriagePayoutDate };
+                        }
+
+                        let childPayout = { date: 'Awaiting child milestone.', eligible: false };
+                        if(childBDate) {
+                            const childPayoutDateObj = new Date(new Date(childBirthDate).setFullYear(new Date(childBirthDate).getFullYear() + 5));
+                            childPayout = { date: childPayoutDateObj.toDateString(), eligible: childPayoutDateObj && new Date() > childPayoutDateObj };
+                        }
+                        
+                        return { marriagePayout, childPayout, vesting: { isActive: false } };
+                    }
+                };
+                const payouts = calculatePayouts();
+                
+                let vestingProgress = 0;
+                if(payouts.vesting.isActive){
+                    const vestingStartDate = new Date(policyStartDate);
+                    const totalDuration = payouts.vesting.endDate.getTime() - vestingStartDate.getTime();
+                    const elapsedDuration = new Date().getTime() - vestingStartDate.getTime();
+                    vestingProgress = Math.min(100, Math.max(0, (elapsedDuration / totalDuration) * 100));
+                }
+
+                container.innerHTML = `
+                    <div id="policy-details-container" class="bg-gray-800 p-8 rounded-2xl shadow-lg border-t-8 ${status === 'active' ? 'border-pink-500' : 'border-gray-600'}">
+                        <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">${partner1Name} & ${partner2Name}</h3>
+                                <p class="text-gray-400">Policy Status: <span class="font-semibold ${status === 'active' ? 'text-green-400' : 'text-red-400'}">${status.charAt(0).toUpperCase() + status.slice(1)}</span></p>
+                                <p class="text-gray-400">Policy Started: <span class="font-semibold text-white">${new Date(policyStartDate).toDateString()}</span></p>
+                            </div>
+                            <div class="text-left md:text-right w-full md:w-auto">
+                                <p class="text-gray-400">Monthly Contribution</p>
+                                <p class="text-3xl font-bold text-pink-400">$${monthlyContribution.toLocaleString()}</p>
+                                <p class="text-gray-400 mt-2">Total Contributed: <span class="font-bold text-white">$${totalContributed.toLocaleString()}</span></p>
+                            </div>
+                        </div>
+
+                        ${payouts.vesting.isActive ? `
+                        <div class="mt-6 p-4 bg-gray-700/50 rounded-lg border border-blue-500/30">
+                            <div class="flex justify-between items-center mb-1">
+                                <h4 class="font-bold text-lg text-white">5-Year Vesting Period</h4>
+                                <span class="text-sm font-medium text-blue-400">${Math.round(vestingProgress)}% Complete</span>
+                            </div>
+                            <p class="text-sm text-gray-300">Ends on <span class="font-bold text-blue-400">${payouts.vesting.endDate.toDateString()}</span>.</p>
+                            <div class="w-full bg-gray-600 rounded-full h-2.5 mt-2">
+                                <div class="bg-blue-500 h-2.5 rounded-full" style="width: ${vestingProgress}%"></div>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">${vestingProgress >= 100 ? 'Your policy is fully vested!' : 'Milestones are eligible for payout after this period.'}</p>
+                        </div>
+                        ` : ''}
+                        
+                        <div class="mt-8 grid md:grid-cols-2 gap-6">
+                            <div class="bg-gray-700/50 p-4 rounded-lg border border-white/10">
+                                <h4 class="font-bold text-lg text-white flex items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5 text-pink-400"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>Marriage Payout (3X)</h4>
+                                <p class="text-2xl font-bold text-green-400">$${(totalContributed * 3).toLocaleString()}</p>
+                                ${marriageDate ? `<p class="text-gray-300">Married on: ${new Date(marriageDate).toDateString()}</p><p class="text-gray-300">Eligible on: <span class="font-semibold">${payouts.marriagePayout.date}</span></p>${payouts.marriagePayout.eligible && status === 'active' ? '<button class="claim-btn mt-2 w-full bg-green-500 text-white font-bold py-2 rounded-full hover:bg-green-600">Claim Now</button>' : ''}` : '<p class="text-gray-400">Update your marriage date to see eligibility.</p>'}
+                            </div>
+                            <div class="bg-gray-700/50 p-4 rounded-lg border border-white/10">
+                                <h4 class="font-bold text-lg text-white flex items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5 text-blue-400"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.8.6 5.3 1.7L19 6.3z"/></svg>First Child Payout (4X)</h4>
+                                <p class="text-2xl font-bold text-green-400">$${(totalContributed * 4).toLocaleString()}</p>
+                                ${childBirthDate ? `<p class="text-gray-300">Child born on: ${new Date(childBirthDate).toDateString()}</p><p class="text-gray-300">Eligible on: <span class="font-semibold">${payouts.childPayout.date}</span></p>${payouts.childPayout.eligible && status === 'active' ? '<button class="claim-btn mt-2 w-full bg-green-500 text-white font-bold py-2 rounded-full hover:bg-green-600">Claim Now</button>' : ''}` : '<p class="text-gray-400">Update your child\'s birth date.</p>'}
+                            </div>
+                        </div>
+
+                        ${status === 'active' ? `<div class="mt-8"><h4 class="font-bold text-lg text-white mb-2">Update Milestones</h4><div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">${!marriageDate ? '<button id="update-marriage-btn" class="flex-1 bg-blue-600 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-700 transition duration-300">We Got Married!</button>' : ''}${marriageDate && !childBirthDate ? '<button id="update-child-btn" class="flex-1 bg-purple-600 text-white font-bold py-2 px-4 rounded-full hover:bg-purple-700 transition duration-300">We Had a Child!</button>' : ''}</div></div>` : ''}
+                        ${status === 'active' ? `<div class="mt-8 border-t border-gray-700 pt-4"><button id="forfeit-btn" class="w-full bg-red-600 text-white font-bold py-2 px-4 rounded-full hover:bg-red-700 transition duration-300">Cancel Policy (Forfeit Contributions)</button></div>` : ''}
+                    </div>
+                `;
+
+                if(status === 'active') {
+                    if(!marriageDate) document.getElementById('update-marriage-btn')?.addEventListener('click', () => renderUpdateForm(container, 'marriage'));
+                    if(marriageDate && !childBirthDate) document.getElementById('update-child-btn')?.addEventListener('click', () => renderUpdateForm(container, 'child'));
+                    document.getElementById('forfeit-btn')?.addEventListener('click', handleForfeit);
+                }
+            };
+
+            const renderUpdateForm = (container, type) => {
+                container.innerHTML = `
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-pink-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4">Update Milestone: ${type === 'marriage' ? 'Wedding Day' : 'Child\'s Birth'}</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300">Date of Event</label>
+                                <input id="event-date" type="date" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                            </div>
+                            <p id="update-error" class="text-red-400 text-sm hidden"></p>
+                            <div class="flex space-x-4">
+                                <button id="submit-update-btn" class="w-full bg-pink-600 text-white font-bold py-2 px-4 rounded-full hover:bg-pink-700">Save Update</button>
+                                <button id="cancel-update-btn" class="w-full bg-gray-600 text-white font-bold py-2 px-4 rounded-full hover:bg-gray-700">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('submit-update-btn').addEventListener('click', () => submitUpdate(type));
+                document.getElementById('cancel-update-btn').addEventListener('click', renderDashboard);
+            };
+
+            const renderRegistrationForm = (container) => {
+                const planName = userPolicy.relationshipType === 'love' ? 'Love Relationship' : 'Arrange Marriage';
+                container.innerHTML = `
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-pink-500/30 animate-fadeInUp">
+                        <h3 class="text-2xl font-bold text-white mb-2">Application Form</h3>
+                        <p class="text-gray-400 mb-6">Complete your application for the <span class="font-bold text-pink-400">${planName}</span> plan.</p>
+                        <form id="registration-form" class="space-y-8">
+                            
+                            <!-- Partner 1 Details -->
+                            <div class="p-6 border border-gray-700 rounded-lg">
+                                <h4 class="text-xl font-bold text-white mb-6">Partner 1 Details (${userPolicy.partner1Name})</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="fullName1">Full Name</label>
+                                        <input id="fullName1" type="text" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500" value="${userPolicy.partner1Name}"/>
+                                        <p class="text-red-400 text-xs italic mt-1 hidden" id="fullNameError1">Special characters are not allowed.</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="dob1">Date of Birth</label>
+                                        <input id="dob1" type="date" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="phone1">Phone Number</label>
+                                        <input id="phone1" type="tel" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500" value="${currentUser.phone}" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="email1">Email</label>
+                                        <input id="email1" type="email" required value="${currentUser.email}" class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-300" for="aadhaar1">Aadhaar Card Number</label>
+                                        <input id="aadhaar1" type="text" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="permAddress1">Permanent Address</label>
+                                        <textarea id="permAddress1" required rows="3" class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="tempAddress1">Temporary Address</label>
+                                        <textarea id="tempAddress1" rows="3" class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Date of Birth Document</label>
+                                        <label for="dob_doc1" class="file-input-label"><span id="dob_doc1_text">Upload (Max 2MB)</span><span class="text-xs text-red-400" id="dob_doc1_error"></span></label>
+                                        <input id="dob_doc1" type="file" class="hidden" accept="image/*,application/pdf">
+                                    </div>
+                                     <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Aadhaar Card Document</label>
+                                        <label for="aadhaar_doc1" class="file-input-label"><span id="aadhaar_doc1_text">Upload (Max 2MB)</span><span class="text-xs text-red-400" id="aadhaar_doc1_error"></span></label>
+                                        <input id="aadhaar_doc1" type="file" class="hidden" accept="image/*,application/pdf">
+                                    </div>
+                                     <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Passport Size Photo</label>
+                                        <label for="photo1" class="file-input-label"><span id="photo1_text">Upload (Max 2MB)</span><span class="text-xs text-red-400" id="photo1_error"></span></label>
+                                        <input id="photo1" type="file" class="hidden" accept="image/*">
+                                    </div>
+                                </div>
+                            </div>
+
+                             <!-- Partner 2 Details -->
+                            <div class="p-6 border border-gray-700 rounded-lg">
+                                <h4 class="text-xl font-bold text-white mb-6">Partner 2 Details (${userPolicy.partner2Name})</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                   <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="fullName2">Full Name</label>
+                                        <input id="fullName2" type="text" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500" value="${userPolicy.partner2Name}"/>
+                                        <p class="text-red-400 text-xs italic mt-1 hidden" id="fullNameError2">Special characters are not allowed.</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="dob2">Date of Birth</label>
+                                        <input id="dob2" type="date" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="phone2">Phone Number</label>
+                                        <input id="phone2" type="tel" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="email2">Email</label>
+                                        <input id="email2" type="email" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-300" for="aadhaar2">Aadhaar Card Number</label>
+                                        <input id="aadhaar2" type="text" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="permAddress2">Permanent Address</label>
+                                        <textarea id="permAddress2" required rows="3" class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300" for="tempAddress2">Temporary Address</label>
+                                        <textarea id="tempAddress2" rows="3" class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Date of Birth Document</label>
+                                        <label for="dob_doc2" class="file-input-label"><span id="dob_doc2_text">Upload (Max 2MB)</span><span class="text-xs text-red-400" id="dob_doc2_error"></span></label>
+                                        <input id="dob_doc2" type="file" class="hidden" accept="image/*,application/pdf">
+                                    </div>
+                                     <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Aadhaar Card Document</label>
+                                        <label for="aadhaar_doc2" class="file-input-label"><span id="aadhaar_doc2_text">Upload (Max 2MB)</span><span class="text-xs text-red-400" id="aadhaar_doc2_error"></span></label>
+                                        <input id="aadhaar_doc2" type="file" class="hidden" accept="image/*,application/pdf">
+                                    </div>
+                                     <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Passport Size Photo</label>
+                                        <label for="photo2" class="file-input-label"><span id="photo2_text">Upload (Max 2MB)</span><span class="text-xs text-red-400" id="photo2_error"></span></label>
+                                        <input id="photo2" type="file" class="hidden" accept="image/*">
+                                    </div>
+                                </div>
+                            </div>
+
+                             <!-- Shared Documents -->
+                            <div class="p-6 border border-gray-700 rounded-lg">
+                                 <h4 class="text-xl font-bold text-white mb-6">Shared Documents</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                     <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Marriage Certificate</label>
+                                        <label for="marriage_cert" class="file-input-label"><span id="marriage_cert_text">Upload (Max 2MB)</span><span class="text-xs text-red-400" id="marriage_cert_error"></span></label>
+                                        <input id="marriage_cert" type="file" class="hidden" accept="image/*,application/pdf">
+                                    </div>
+                                </div>
+                            </div>
+                                                        
+                            <!-- T&C and Submit -->
+                            <div class="pt-6 border-t border-gray-700">
+                                <div class="flex items-start">
+                                    <div class="flex items-center h-5">
+                                        <input id="terms" type="checkbox" class="focus:ring-pink-500 h-4 w-4 text-pink-600 border-gray-300 rounded">
+                                    </div>
+                                    <div class="ml-3 text-sm">
+                                        <label for="terms" class="font-medium text-gray-300">I agree to the <button type="button" id="show-terms-btn" class="text-pink-500 hover:underline">Terms and Conditions</button></label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button id="registration-submit-btn" type="submit" class="w-full bg-pink-600 text-white font-bold py-3 px-4 rounded-full hover:bg-pink-700 transition duration-300 disabled:bg-pink-400 disabled:cursor-not-allowed shadow-lg shadow-pink-500/30" disabled>Proceed to Payment</button>
+                        </form>
+                    </div>
+                `;
+                addRegistrationFormListeners();
+            };
+
+            const renderPaymentPage = (container) => {
+                container.innerHTML = `
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-pink-500/30 animate-fadeInUp">
+                        <h3 class="text-2xl font-bold text-white mb-2">Final Step: Payment</h3>
+                        <p class="text-gray-400 mb-6">Please complete the payment for your first monthly contribution to activate your policy.</p>
+                        <form id="payment-form">
+                            <div class="p-6 border border-gray-700 rounded-lg">
+                                <h4 class="text-xl font-bold text-white mb-6">Payment for First Contribution ($${userPolicy.monthlyContribution})</h4>
+                                
+                                <!-- Payment Method Tabs -->
+                                <div class="flex border-b border-gray-600 mb-4">
+                                    <button id="card-tab" type="button" class="payment-tab py-2 px-4 text-white border-b-2 border-pink-500 font-semibold">Card</button>
+                                    <button id="upi-tab" type="button" class="payment-tab py-2 px-4 text-gray-400 border-b-2 border-transparent hover:text-white font-semibold">UPI (GPay, PhonePe)</button>
+                                </div>
+
+                                <!-- Payment Content -->
+                                <div id="payment-content">
+                                    <!-- Card Details Form -->
+                                    <div id="card-content">
+                                        <div class="space-y-4">
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-300" for="cardName">Name on Card</label>
+                                                <input id="cardName" type="text" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-300" for="cardNumber">Card Number</label>
+                                                <input id="cardNumber" type="text" placeholder="•••• •••• •••• ••••" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4">
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-300" for="expiryDate">Expiry Date</label>
+                                                    <input id="expiryDate" type="text" placeholder="MM/YY" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-300" for="cvc">CVC</label>
+                                                    <input id="cvc" type="text" placeholder="•••" required class="mt-1 block w-full border border-gray-600 bg-gray-700 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-pink-500"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- UPI Details -->
+                                    <div id="upi-content" class="hidden">
+                                        <p class="text-center text-gray-400 mb-4">Scan the QR code with your favorite UPI app.</p>
+                                        <div class="flex justify-center items-center bg-white p-4 rounded-lg">
+                                            <img src="https://placehold.co/200x200/ffffff/111827?text=Scan+Me" alt="QR Code" class="rounded-lg">
+                                        </div>
+                                        <div class="mt-6 flex justify-center space-x-6">
+                                            <div class="flex flex-col items-center">
+                                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/2560px-Google_Pay_Logo.svg.png" alt="Google Pay" class="h-8">
+                                                <p class="text-xs mt-1">GPay</p>
+                                            </div>
+                                            <div class="flex flex-col items-center">
+                                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/PhonePe_Logo.svg/2560px-PhonePe_Logo.svg.png" alt="PhonePe" class="h-8">
+                                                <p class="text-xs mt-1">PhonePe</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="mt-8 w-full bg-pink-600 text-white font-bold py-3 px-4 rounded-full hover:bg-pink-700 transition duration-300 shadow-lg shadow-pink-500/30">Pay $${userPolicy.monthlyContribution} & Submit Application</button>
+                        </form>
+                    </div>
+                `;
+                addPaymentFormListeners();
+            };
+
+            const renderReceipt = (container) => {
+                 const appointmentDate = new Date();
+                 appointmentDate.setDate(appointmentDate.getDate() + 7); // 7 days from now
+                 appointmentDate.setHours(14, 30, 0); // 2:30 PM
+                 
+                 container.innerHTML = `
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-green-500/30 animate-fadeInUp text-center">
+                        <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                           <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Application Submitted Successfully!</h3>
+                        <p class="text-gray-400 mb-6">Your application is under review. We will contact you shortly.</p>
+                        
+                        <div class="text-left bg-gray-700/50 p-6 rounded-lg border border-white/10 space-y-4">
+                            <div>
+                               <p class="text-sm text-gray-400">Policy Holders</p>
+                               <p class="font-semibold text-white">${userPolicy.fullName}</p>
+                            </div>
+                             <div>
+                               <p class="text-sm text-gray-400">Selected Plan</p>
+                               <p class="font-semibold text-white">${userPolicy.relationshipType === 'love' ? 'Love Relationship' : 'Arrange Marriage'}</p>
+                            </div>
+                             <div>
+                               <p class="text-sm text-gray-400">Virtual Appointment Scheduled</p>
+                               <p class="font-semibold text-white">${appointmentDate.toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <button id="go-to-dashboard-btn" class="mt-8 w-full bg-pink-600 text-white font-bold py-3 px-4 rounded-full hover:bg-pink-700 transition duration-300">Go to My Dashboard</button>
+                    </div>
+                 `;
+                 document.getElementById('go-to-dashboard-btn').addEventListener('click', () => {
+                    navigate('dashboard');
+                    renderDashboard();
+                 });
+            };
+
+            // --- Event Handlers ---
+            document.body.addEventListener('click', (e) => {
+                if (e.target.matches('.nav-btn')) { navigate(e.target.dataset.page); renderNav(); }
+                if (e.target.id === 'get-started-btn') { navigate('login'); renderNav(); }
+                if (e.target.id === 'logout-btn') {
+                    currentUser = null;
+                    userPolicy = null;
+                    isLoginMode = true;
+                    navigate('about');
+                    renderNav();
+                }
+                if(e.target.id === 'profile-btn' || e.target.parentElement?.id === 'profile-btn') {
+                    renderProfileModal();
+                    document.getElementById('profile-modal').classList.remove('hidden');
+                }
+                if (e.target.id === 'auth-toggle-btn') {
+                    isLoginMode = !isLoginMode;
+                    renderAuthForm();
+                }
+                if (e.target.classList.contains('send-otp-btn')) {
+                    const form = e.target.closest('form');
+                    const phoneInput = form.querySelector('input[type="tel"]');
+                    const emailInput = form.querySelector('input[type="email"]');
+                    
+                    if (phoneInput && phoneInput.value) {
+                        const otpGroup = phoneInput.closest('.form-group').nextElementSibling;
+                        if(otpGroup && otpGroup.id.includes('otp-group')) {
+                             otpGroup.classList.remove('hidden');
+                        }
+                    }
+                    if (emailInput && emailInput.value) {
+                         const otpGroup = emailInput.closest('.form-group').nextElementSibling;
+                         if(otpGroup && otpGroup.id.includes('otp-group')) {
+                             otpGroup.classList.remove('hidden');
+                        }
+                    }
+                }
+            });
+
+            authContainer.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (e.target.id === 'signup-form') {
+                    handleSignUp();
+                }
+                if (e.target.id === 'signin-form') {
+                    handleSignIn();
+                }
+            });
+            
+            pageElements.dashboard.addEventListener('submit', (e) => {
+                 if (e.target.id === 'username-form') {
+                    e.preventDefault();
+                    const usernameInput = document.getElementById('username-input');
+                    if (usernameInput.value.trim() && currentUser) {
+                        currentUser.username = usernameInput.value.trim();
+                        renderNav();
+                        renderDashboard();
+                    }
+                }
+            });
+
+
+            document.getElementById('about-get-started-btn').addEventListener('click', () => { navigate('login'); renderNav(); });
+
+            const handleSignUp = () => {
+                 currentUser = {
+                    name: document.getElementById('signup-name').value,
+                    phone: document.getElementById('signup-phone').value,
+                    email: document.getElementById('signup-email').value,
+                    password: document.getElementById('signup-password').value,
+                    username: null
+                };
+                navigate('dashboard');
+                renderNav();
+                renderDashboard();
+            };
+
+            const handleSignIn = () => {
+                // Mock sign-in. In a real app, you'd verify credentials.
+                const email = document.getElementById('signin-email').value;
+                const phone = document.getElementById('signin-phone').value;
+                
+                currentUser = {
+                    name: 'John Doe', // Mock data
+                    phone: phone || '123-456-7890',
+                    email: email || 'john.doe@example.com',
+                    username: 'john_d'
+                };
+
+                navigate('dashboard');
+                renderNav();
+                renderDashboard();
+            };
+
+            const handlePolicySubmit = (e) => {
+                e.preventDefault();
+                userPolicy = {
+                    partner1Name: document.getElementById('partner1').value,
+                    partner2Name: document.getElementById('partner2').value,
+                    monthlyContribution: Number(document.getElementById('monthlyContribution').value),
+                    relationshipType: document.getElementById('relationship-duration').value,
+                    status: 'pending_registration',
+                };
+                navigate('registration');
+                renderRegistrationForm(document.getElementById('registration-content'));
+            };
+
+             const handleRegistrationDataSubmit = (e) => {
+                e.preventDefault();
+                // Add submitted data to the policy object
+                userPolicy.partner1_details = {
+                    fullName: document.getElementById('fullName1').value,
+                    dob: document.getElementById('dob1').value,
+                    phone: document.getElementById('phone1').value,
+                    email: document.getElementById('email1').value,
+                    aadhaar: document.getElementById('aadhaar1').value,
+                    permAddress: document.getElementById('permAddress1').value,
+                    tempAddress: document.getElementById('tempAddress1').value,
+                };
+                 userPolicy.partner2_details = {
+                    fullName: document.getElementById('fullName2').value,
+                    dob: document.getElementById('dob2').value,
+                    phone: document.getElementById('phone2').value,
+                    email: document.getElementById('email2').value,
+                    aadhaar: document.getElementById('aadhaar2').value,
+                    permAddress: document.getElementById('permAddress2').value,
+                    tempAddress: document.getElementById('tempAddress2').value,
+                };
+                userPolicy.fullName = `${userPolicy.partner1_details.fullName} & ${userPolicy.partner2_details.fullName}`;
+
+                // In a real app, you would handle the file uploads here.
+                
+                // Navigate to payment page
+                navigate('payment');
+                renderPaymentPage(document.getElementById('payment-content-container'));
+            };
+
+            const handlePaymentSubmit = (e) => {
+                e.preventDefault();
+                // Finalize policy after mock payment
+                userPolicy.policyStartDate = new Date().toISOString();
+                userPolicy.status = 'active';
+                userPolicy.marriageDate = null;
+                userPolicy.childBirthDate = null;
+                
+                navigate('receipt');
+                renderReceipt(document.getElementById('receipt-content'));
+            };
+
+
+            const submitUpdate = (type) => {
+                const eventDate = document.getElementById('event-date').value;
+                const errorEl = document.getElementById('update-error');
+                if (!eventDate || !userPolicy) { 
+                    errorEl.textContent = "Please select a date."; 
+                    errorEl.classList.remove('hidden'); 
+                    return; 
+                }
+                errorEl.classList.add('hidden');
+                
+                if (type === 'marriage') { userPolicy.marriageDate = new Date(eventDate).toISOString(); } 
+                else if (type === 'child') { userPolicy.childBirthDate = new Date(eventDate).toISOString(); }
+
+                renderDashboard();
+            };
+
+            const handleForfeit = () => {
+                showModal("Are you sure you want to cancel this policy? This action is irreversible and all contributions will be forfeited.", () => {
+                    if (userPolicy) {
+                        userPolicy.status = 'forfeited';
+                        renderDashboard();
+                    }
+                });
+            };
+
+            const addRegistrationFormListeners = () => {
+                const validateNameField = (inputEl, errorEl) => {
+                    const regex = /^[a-zA-Z\s]*$/;
+                    if (!regex.test(inputEl.value)) {
+                        errorEl.classList.remove('hidden');
+                    } else {
+                        errorEl.classList.add('hidden');
+                    }
+                };
+
+                const nameInput1 = document.getElementById('fullName1');
+                const nameError1 = document.getElementById('fullNameError1');
+                nameInput1.addEventListener('input', () => validateNameField(nameInput1, nameError1));
+
+                const nameInput2 = document.getElementById('fullName2');
+                const nameError2 = document.getElementById('fullNameError2');
+                nameInput2.addEventListener('input', () => validateNameField(nameInput2, nameError2));
+
+                // File size validation
+                ['dob_doc1', 'aadhaar_doc1', 'photo1', 'dob_doc2', 'aadhaar_doc2', 'photo2', 'marriage_cert'].forEach(id => {
+                    const fileInput = document.getElementById(id);
+                    if (!fileInput) return;
+                    fileInput.addEventListener('change', () => {
+                        const file = fileInput.files[0];
+                        const textEl = document.getElementById(`${id}_text`);
+                        const errorEl = document.getElementById(`${id}_error`);
+                        if (file) {
+                            if (file.size > 2 * 1024 * 1024) { // 2MB
+                                errorEl.textContent = 'File too large!';
+                                textEl.textContent = file.name;
+                                fileInput.value = ''; // Clear the input
+                            } else {
+                                errorEl.textContent = '';
+                                textEl.textContent = file.name;
+                            }
+                        }
+                    });
+                });
+
+                // Terms and conditions checkbox
+                const termsCheckbox = document.getElementById('terms');
+                const submitBtn = document.getElementById('registration-submit-btn');
+                termsCheckbox.addEventListener('change', () => {
+                    submitBtn.disabled = !termsCheckbox.checked;
+                });
+                 // Add listener to show T&C
+                document.getElementById('show-terms-btn').addEventListener('click', () => document.getElementById('terms-modal').classList.remove('hidden'));
+
+
+                // Form submission
+                document.getElementById('registration-form').addEventListener('submit', handleRegistrationDataSubmit);
+            };
+
+            const addPaymentFormListeners = () => {
+                 // Payment Tabs Logic
+                const paymentTabs = document.querySelectorAll('.payment-tab');
+                const cardContent = document.getElementById('card-content');
+                const upiContent = document.getElementById('upi-content');
+
+                paymentTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        paymentTabs.forEach(t => {
+                            t.classList.remove('text-white', 'border-pink-500');
+                            t.classList.add('text-gray-400', 'border-transparent');
+                        });
+
+                        tab.classList.add('text-white', 'border-pink-500');
+                        tab.classList.remove('text-gray-400', 'border-transparent');
+                        
+                        if (tab.id === 'card-tab') {
+                            cardContent.classList.remove('hidden');
+                            upiContent.classList.add('hidden');
+                        } else {
+                            upiContent.classList.remove('hidden');
+                            cardContent.classList.add('hidden');
+                        }
+                    });
+                });
+
+                document.getElementById('payment-form').addEventListener('submit', handlePaymentSubmit);
+            };
+            
+            // --- Modal Logic ---
+            const confirmationModal = document.getElementById('confirmation-modal');
+            const termsModal = document.getElementById('terms-modal');
+            const profileModal = document.getElementById('profile-modal');
+            let confirmCallback = null;
+            
+            const showModal = (message, onConfirm) => {
+                document.getElementById('modal-message').textContent = message;
+                confirmCallback = onConfirm;
+                confirmationModal.classList.remove('hidden');
+            };
+            const hideModal = () => { 
+                confirmCallback = null; 
+                confirmationModal.classList.add('hidden');
+            };
+
+            document.getElementById('modal-confirm-btn').addEventListener('click', () => { if(confirmCallback) confirmCallback(); hideModal(); });
+            document.getElementById('modal-cancel-btn').addEventListener('click', hideModal);
+
+            document.getElementById('modal-close-terms-btn').addEventListener('click', () => termsModal.classList.add('hidden'));
+            termsModal.addEventListener('click', (e) => { if(e.target === termsModal) termsModal.classList.add('hidden'); });
+
+            document.getElementById('modal-close-profile-btn').addEventListener('click', () => profileModal.classList.add('hidden'));
+            profileModal.addEventListener('click', (e) => { if(e.target === profileModal) profileModal.classList.add('hidden'); });
+
+
+            // --- App Initialization ---
+            const initialize = () => {
+                loadingSpinner.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                navigate('about');
+                renderNav();
+            };
+
+            initialize();
+        });
+    </script>
+
+</body>
+</html>
+
